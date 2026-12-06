@@ -137,14 +137,33 @@ nav { background: #fbf4e4; }
 .poster-copy p { max-width: 36ch; }
 .poster-copy .poster-details { margin: 24px 0; padding-top: 15px; border-top: 1px solid var(--gold); }
 .poster-details strong { display: block; color: var(--navy); }
-.poster-copy .btn-gold { background: var(--navy); color: #fffaf0; font-family: inherit; }
-.poster-copy .btn-gold:hover { background: var(--navy-2); }
-.poster-copy .btn-outline-light { border-color: var(--navy); color: var(--navy); }
-.poster-copy .btn-outline-light:hover { background: #efe3c8; }
+.session-panel .btn-gold { background: var(--navy); color: #fffaf0; font-family: inherit; }
+.session-panel .btn-gold:hover { background: var(--navy-2); }
+.session-panel .btn-outline-light { border-color: var(--navy); color: var(--navy); }
+.session-panel .btn-outline-light:hover { background: #efe3c8; }
 .poster-copy .poster-tool { display: inline-block; margin-top: 15px; text-decoration: underline; text-underline-offset: .2em; }
 .poster-photo { margin: 0; }
 .poster-photo img { width: 100%; height: auto; border: 1px solid var(--navy); }
 .poster-photo figcaption { padding-top: 8px; color: var(--muted); font-size: .78rem; }
+.session-panel {
+  max-width: 1140px;
+  margin: 0 auto clamp(16px, 4vw, 46px);
+  padding: clamp(20px, 3vw, 32px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 24px;
+  border: 1px solid var(--gold);
+  background: var(--card);
+}
+.session-panel h2 { font-size: 1.4rem; color: var(--navy); }
+.session-panel p { margin-top: 4px; color: var(--muted); }
+.session-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 480px) {
+  .session-actions { display: grid; width: 100%; }
+  .session-actions .btn { justify-content: center; }
+}
 .view-return { padding-block: 12px; }
 .view-return .btn { min-height: 44px; background: var(--navy); color: #fff; font-family: inherit; }
 .view-return .btn:hover { background: var(--navy-2); }
@@ -153,7 +172,7 @@ nav { background: #fbf4e4; }
 #home .cta { background: var(--navy); padding-inline: 20px; }
 #home .cta-logo { margin: 0 auto 18px; border: 1px solid var(--gold); border-radius: 50%; }
 @media (max-width: 1180px) {
-  #home .poster-hero { margin-inline: clamp(10px, 3vw, 32px); }
+  #home .poster-hero, .session-panel { margin-inline: clamp(10px, 3vw, 32px); }
 }
 @media (max-width: 700px) {
   .poster-sheet { grid-template-columns: minmax(0, 1fr); }
@@ -194,17 +213,24 @@ nav { background: #fbf4e4; }
           <strong>Tuesdays, 6–8 pm</strong>
           Lillie Road, opposite Hotel Lily
         </p>
-        <div class="btnrow">
-          <button class="btn btn-gold" type="button" onclick="showView('events')">Join a session <span aria-hidden="true">→</span></button>
-          <a class="btn btn-outline-light" href="tel:+447521760578">Call 07521 760578</a>
-        </div>
-        <p style="margin: 12px 0 0;">Call or <a href="https://wa.me/447521760578" style="text-decoration: underline; text-underline-offset: .2em;">message us on WhatsApp</a> for enquiries on weekdays, 9 am to 4 pm, excluding bank holidays.</p>
         <a class="poster-tool" href="chess-intelligence.html">Chess Intelligence</a>
       </div>
       <figure class="poster-photo">
         <img src="images/casual-game.jpg" alt="Two RBKC Chess Community members playing across a chessboard" width="900" height="1200" fetchpriority="high">
         <figcaption>A game at an earlier RBKC Chess Community session</figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section class="session-panel" aria-labelledby="session-panel-title">
+    <div>
+      <h2 id="session-panel-title">Join us or get in touch</h2>
+      <p>Enquiries weekdays, 9 am to 4 pm, excluding bank holidays.</p>
+    </div>
+    <div class="session-actions">
+      <button class="btn btn-gold" type="button" onclick="showView('events')">Join a session <span aria-hidden="true">→</span></button>
+      <a class="btn btn-outline-light" href="tel:+447521760578">Call 07521 760578</a>
+      <a class="btn btn-outline-light" href="https://wa.me/447521760578">Message on WhatsApp</a>
     </div>
   </section>
 
