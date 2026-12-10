@@ -15,7 +15,7 @@
 .ci-form label,.ci-coach label{font-size:13px;font-weight:700;color:var(--navy);margin-top:4px}
 .ci-form input,.ci-form select,.ci-coach textarea{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:11px 12px;background:#fff;color:#1e293b;font:inherit}
 .ci-form input:focus,.ci-form select:focus,.ci-coach textarea:focus{outline:3px solid rgba(242,107,48,.3);border-color:var(--ink-orange)}
-.ci-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 16px;border-radius:8px;font:600 14px 'Inter',sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent}
+.ci-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 16px;border-radius:8px;font:600 14px var(--font);text-decoration:none;cursor:pointer;border:1px solid transparent}
 .ci-button-primary{background:var(--navy);color:#fff}
 .ci-button-primary:hover{background:var(--navy-2)}
 .ci-button-secondary{background:#fff;color:var(--navy);border-color:#cbd5e1}
@@ -32,7 +32,7 @@
 .ci-ratings dd{font-weight:700;color:var(--navy);font-size:15px}
 .ci-games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
 .ci-game{padding:16px;border:1px solid var(--border);border-radius:10px;background:#fbfcfd}
-.ci-game h3{font:600 15px 'Inter',sans-serif;color:var(--navy)}
+.ci-game h3{font:600 15px var(--font);color:var(--navy)}
 .ci-game-top{align-items:flex-start;margin-bottom:5px}
 .ci-result{white-space:nowrap;font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;background:#f1f5f9;color:#475569}
 .ci-result.win{background:#ecfdf5;color:#047857}
@@ -41,7 +41,7 @@
 .ci-game-coach{background:none;border:0;padding:0;font-family:inherit;cursor:pointer}
 .ci-coach{margin-top:20px}
 .ci-coach>p{max-width:760px;margin:0 0 14px}
-.ci-coach textarea{display:block;resize:vertical;min-height:150px;font:13px/1.55 ui-monospace,Consolas,monospace;margin:6px 0 14px}
+.ci-coach textarea{display:block;resize:vertical;min-height:150px;font:1rem/1.55 var(--font);margin:6px 0 14px}
 .ci-actions{justify-content:flex-start;flex-wrap:wrap}
 .ci-coach .ci-status{margin-top:12px}
 .ci-footnote{font-size:12px;color:var(--muted);margin:24px 2px 0}
@@ -67,11 +67,11 @@
 }
 
 .ci-study-chapters{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
-.ci-study-chapter{border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:var(--navy);padding:10px 14px;font:600 13px 'Inter',sans-serif;cursor:pointer}
+.ci-study-chapter{border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:var(--navy);padding:10px 14px;font:600 13px var(--font);cursor:pointer}
 .ci-study-chapter:hover{background:#f8fafc}
 .ci-study-chapter.active{background:var(--navy);border-color:var(--navy);color:#fff}
 .ci-study-heading{margin-bottom:8px}
-.ci-study-heading h3{font:600 16px 'Inter',sans-serif;color:var(--navy);margin:0}
+.ci-study-heading h3{font:600 16px var(--font);color:var(--navy);margin:0}
 @media(max-width:760px){.ci-study-chapter{flex:1 1 100%;text-align:left}.ci-study-heading{align-items:flex-start}}
 
 .ci-player-search{margin:22px 0 18px}
@@ -80,7 +80,7 @@
 .ci-player-search input:focus{outline:3px solid rgba(201,168,76,.28);border-color:var(--gold)}
 .ci-search-help,.ci-search-empty{font-size:12px;color:var(--muted);margin-top:7px}
 .ci-search-list{list-style:none;display:grid;gap:8px;margin-top:12px}
-.ci-search-result{width:100%;text-align:left;background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:11px 12px;color:var(--navy);font:600 13px/1.5 'Inter',sans-serif;cursor:pointer}
+.ci-search-result{width:100%;text-align:left;background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:11px 12px;color:var(--navy);font:600 13px/1.5 var(--font);cursor:pointer}
 .ci-search-result:hover,.ci-search-result:focus{background:#eef3fa;border-color:#b8c5d7}
 @media(max-width:600px){.ci-player-search{margin:18px 0 15px}.ci-search-result{font-size:12.5px}}
 
@@ -102,7 +102,7 @@
 .ci-training-card{margin-top:26px}
 .training-controls{display:grid;grid-template-columns:1fr 2fr 1fr;gap:12px;margin:20px 0 16px}
 .training-controls label{display:grid;gap:6px;color:var(--navy);font-size:13px;font-weight:700}
-.training-controls select{width:100%;min-width:0;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#1e293b;font:500 14px Inter,sans-serif}
+.training-controls select{width:100%;min-width:0;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#1e293b;font:500 14px var(--font)}
 .training-progress{margin:10px 0;color:#475569;font-size:13px;font-weight:700}
 .training-board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:min(100%,520px);aspect-ratio:1;margin:0 auto;border:3px solid #1c2f4a;border-radius:5px;overflow:hidden;touch-action:manipulation}
 .training-square{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;aspect-ratio:1;padding:0;border:0;font-family:Arial,sans-serif;font-size:clamp(22px,6vw,54px);line-height:1;cursor:pointer}
@@ -128,3 +128,5 @@
  .training-actions{display:grid;grid-template-columns:1fr 1fr}
  .training-actions #training-next{grid-column:1/-1}
 }
+
+.ci-muted, .ci-status, .ci-footnote { font-size: 1rem; line-height: 1.6; }
