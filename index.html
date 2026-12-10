@@ -112,13 +112,6 @@
         <p class="poster-masthead">RBKC Chess Community</p>
         <h1 id="home-title" tabindex="-1">Chess for everyone</h1>
         <p>Come play free, friendly chess in West Brompton. All ages and levels are welcome.</p>
-        <p class="poster-details">
-          <strong>Tuesdays, 6–8 pm</strong>
-          Lillie Road, opposite Hotel Lily
-        </p>
-        <div class="session-actions">
-          <button class="btn btn-gold poster-join" type="button" onclick="showView('events')">Find a session <span aria-hidden="true">→</span></button>
-        </div>
       </div>
       <figure class="poster-photo">
         <img src="images/club-game.webp" alt="Two members playing chess with an analogue clock beside the board" width="1000" height="587" fetchpriority="high">
@@ -233,8 +226,7 @@
           <label id="social-chess-share-copy" hidden>Copy this event link
             <input type="url" readonly value="https://www.eventbrite.co.uk/e/2006361705872/">
           </label>
-          <p id="social-chess-status"><a href="https://www.eventbrite.co.uk/e/2006361705872/">Check event status on Eventbrite</a></p>
-          <a href="https://www.eventbrite.co.uk/o/rbkc-chess-community-122059855632">View all events on Eventbrite</a>
+          <p id="social-chess-status" hidden>Online registration for 15 December has closed.</p>
         </div>
       </article>
       <div class="ecard"><div class="top"><span class="pill">Brompton Library</span><span class="pill pill-gold">First lesson free</span></div><h3>1-2-1 Chess Sessions</h3><div class="desc">Booked one-to-one coaching sessions, individually scheduled.</div><div class="meta"><div>📅 Every Tuesday, 5:00 PM – 6:30 PM · via booking</div><div>📍 Old Brompton Road, SW5 0DQ</div><div><a href="mailto:admin@rbkc-chess.co.uk">✉ admin@rbkc-chess.co.uk</a></div></div></div>
@@ -359,12 +351,8 @@
       }
     });
 
-    const booking = document.getElementById("social-chess-booking");
     if (Date.now() >= Date.parse("2026-12-15T18:00:00+00:00")) {
-      booking.hidden = true;
-      booking.style.display = "none";
-      document.getElementById("social-chess-status").prepend("Online registration for 15 December has closed. ");
-      return;
+      document.getElementById("social-chess-status").hidden = false;
     }
 
   })();
