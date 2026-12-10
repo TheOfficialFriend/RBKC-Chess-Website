@@ -1,11 +1,11 @@
-.ci-hero{background:linear-gradient(125deg,#1c2f4a,#2f4569);padding:64px 0 58px}
+.ci-hero{background:url("images/paper-grain.png"),var(--navy);padding:64px 0 58px}
 .ci-hero-inner{max-width:780px;text-align:center}
 .ci-hero h1{font-size:clamp(36px,6vw,54px);line-height:1.1;color:#fff;margin:18px 0 12px}
 .ci-hero h1 em{display:block;font-style:normal;color:var(--gold-2)}
 .ci-hero p{color:rgba(255,255,255,.82);font-size:16px;max-width:620px;margin:0 auto}
 .chess-tabs a{text-decoration:none}
 .ci-content{padding-top:42px;padding-bottom:56px}
-.ci-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:26px;box-shadow:0 4px 14px rgba(28,47,74,.06);margin-bottom:20px}
+.ci-card{background:var(--card);border:1px solid var(--border);border-radius:2px;padding:26px;box-shadow:0 4px 14px rgba(28,47,74,.06);margin-bottom:20px}
 .ci-card h2{color:var(--navy);font-size:25px;margin-bottom:7px}
 .ci-muted{color:var(--muted);font-size:14px}
 .ci-search{display:grid;grid-template-columns:1fr minmax(260px,.9fr);column-gap:38px;row-gap:16px;align-items:start}
@@ -14,7 +14,7 @@
 .ci-form{display:grid;gap:8px}
 .ci-form label,.ci-coach label{font-size:13px;font-weight:700;color:var(--navy);margin-top:4px}
 .ci-form input,.ci-form select,.ci-coach textarea{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:11px 12px;background:#fff;color:#1e293b;font:inherit}
-.ci-form input:focus,.ci-form select:focus,.ci-coach textarea:focus{outline:3px solid rgba(201,168,76,.3);border-color:#8a6d1a}
+.ci-form input:focus,.ci-form select:focus,.ci-coach textarea:focus{outline:3px solid rgba(242,107,48,.3);border-color:var(--ink-orange)}
 .ci-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 16px;border-radius:8px;font:600 14px 'Inter',sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent}
 .ci-button-primary{background:var(--navy);color:#fff}
 .ci-button-primary:hover{background:var(--navy-2)}

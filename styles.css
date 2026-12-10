@@ -156,3 +156,172 @@ footer{background:var(--navy);color:rgba(255,255,255,.8);padding:50px 0 24px}
 .image-viewer figcaption strong{font:700 18px 'Playfair Display',serif;color:var(--navy)}
 .image-viewer figcaption span{color:#475569;font-size:15px;line-height:1.5}
 @media(max-width:600px){.image-viewer{width:96vw;max-width:96vw;padding:12px}.image-viewer figure img{height:min(64vh,560px)}.image-viewer figcaption strong{font-size:17px}}
+
+#home .poster-hero {
+  max-width: 1140px;
+  margin: clamp(16px, 4vw, 46px) auto;
+  padding: clamp(14px, 3vw, 32px);
+  border: 1px solid var(--gold);
+  background: var(--card);
+}
+.poster-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(22px, 5vw, 70px);
+  align-items: center;
+  border: 1px solid var(--navy);
+  padding: clamp(16px, 4vw, 56px);
+}
+.poster-masthead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--navy);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.poster-masthead img { width: 64px; height: 64px; border-radius: 50%; }
+.poster-copy h1 {
+  margin: 22px 0 18px;
+  color: var(--navy);
+  font-size: clamp(2.35rem, 5.5vw, 5.3rem);
+  line-height: 1.03;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.poster-copy p { max-width: 36ch; }
+.poster-copy .poster-details { margin: 24px 0; padding-top: 15px; border-top: 1px solid var(--gold); }
+.poster-details strong { display: block; color: var(--navy); }
+.session-panel .btn-gold { background: var(--navy); color: #fffaf0; font-family: inherit; }
+.session-panel .btn-gold:hover { background: var(--navy-2); }
+.session-panel .btn-outline-light { border-color: var(--navy); color: var(--navy); }
+.session-panel .btn-outline-light:hover { background: #efe3c8; }
+.poster-copy .poster-tool { display: inline-block; margin-top: 15px; text-decoration: underline; text-underline-offset: .2em; }
+.poster-photo { margin: 0; }
+.poster-photo img { width: 100%; height: auto; border: 1px solid var(--navy); }
+.poster-photo figcaption { padding-top: 8px; color: var(--muted); font-size: .78rem; }
+.session-panel {
+  max-width: 1140px;
+  margin: 0 auto clamp(16px, 4vw, 46px);
+  padding: clamp(20px, 3vw, 32px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 24px;
+  border: 1px solid var(--gold);
+  background: var(--card);
+}
+.session-panel h2 { font-size: 1.4rem; color: var(--navy); }
+.session-panel p { margin-top: 4px; color: var(--muted); }
+.session-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 480px) {
+  .session-actions { display: grid; width: 100%; }
+  .session-actions .btn { justify-content: center; }
+}
+.view-return { padding-block: 12px; }
+.view-return .btn { min-height: 44px; background: var(--navy); color: #fff; font-family: inherit; }
+.view-return .btn:hover { background: var(--navy-2); }
+#home .venues { background: #f3e9d4; }
+#home .venues h2 { color: var(--navy); }
+#home .cta { background: var(--navy); padding-inline: 20px; }
+#home .cta-logo { margin: 0 auto 18px; border: 1px solid var(--gold); border-radius: 50%; }
+@media (max-width: 1180px) {
+  #home .poster-hero, .session-panel { margin-inline: clamp(10px, 3vw, 32px); }
+}
+@media (max-width: 700px) {
+  .poster-sheet { grid-template-columns: minmax(0, 1fr); }
+  .poster-photo { max-width: 440px; }
+}
+
+/* Club colours and print details drawn from the crest. */
+:root {
+  --navy: #0b2344;
+  --navy-2: #17375e;
+  --gold: #f26b30;
+  --gold-2: #ffad77;
+  --bg: #fbefd9;
+  --card: #fff8e9;
+  --muted: #4e5563;
+  --border: #cdb998;
+  --ink-orange: #a2370c;
+  --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+}
+body { color: var(--navy); }
+h1, h2, h3 { font-family: var(--display); }
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+nav {
+  background: var(--card);
+  border-bottom: 3px solid var(--navy);
+}
+.brand-mark { flex: none; object-fit: cover; border-radius: 50%; }
+.brand b {
+  font: 800 1.35rem/.95 var(--display);
+  text-transform: uppercase;
+}
+.brand span { margin-top: 3px; }
+.tab { color: var(--navy); border-radius: 2px; }
+.tab:not(.active):hover { background: var(--bg); }
+#home .poster-hero {
+  background: url('images/paper-grain.png'), var(--bg);
+  border-color: var(--navy);
+  box-shadow: 5px 5px 0 var(--navy);
+}
+.poster-sheet {
+  border: 3px double var(--navy);
+  gap: clamp(22px, 4vw, 54px);
+}
+.poster-masthead { color: var(--ink-orange); }
+.poster-copy h1 {
+  font-size: clamp(3.2rem, 7.3vw, 6.7rem);
+  line-height: .88;
+  letter-spacing: -.015em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+.poster-copy .poster-details { border-top: 2px solid var(--ink-orange); margin-bottom: 16px; }
+.poster-photo {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 9px 9px 12px;
+  box-shadow: 5px 5px 0 var(--navy);
+  transform: rotate(1.5deg);
+}
+.poster-photo img { border: 0; }
+.poster-photo figcaption { padding-inline: 4px; }
+.btn { border-radius: 2px; }
+.btn-gold, .session-panel .btn-gold { background: var(--gold); color: var(--navy); }
+.btn-gold:hover, .session-panel .btn-gold:hover { background: var(--gold-2); }
+.poster-join { font-family: inherit; }
+.session-panel {
+  border: 1px solid var(--navy);
+  border-top: 4px solid var(--ink-orange);
+}
+.session-panel .btn-outline-light:hover { background: var(--bg); }
+.stats, #home .cta, footer {
+  background: url('images/paper-grain.png'), var(--navy);
+}
+#home .venues { background: #f3e2c5; }
+.eyebrow {
+  background: transparent;
+  color: var(--ink-orange);
+  padding-inline: 0;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  border-radius: 0;
+}
+.vfeatured, .vcard, .ecard, .gph {
+  border-radius: 2px;
+  box-shadow: 3px 3px 0 var(--border);
+}
+.ecard { border-left-color: var(--ink-orange); }
+.currentpill, .pill-gold, .badge, .gph .feat { border-radius: 2px; }
+.badge { background: var(--gold-2); }
+@media (max-width: 700px) {
+  .poster-photo { max-width: 100%; transform: none; }
+}
