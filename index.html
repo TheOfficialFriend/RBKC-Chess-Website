@@ -207,20 +207,27 @@
     <div class="container hero-inner" style="max-width:100%;text-align:center;padding:60px 0">
       <span class="badge">Calendar</span>
       <h1 style="font-size:34px">Upcoming Events</h1>
-      <p style="margin:0 auto">Find upcoming social chess sessions on Eventbrite or book one-to-one coaching at Brompton Library.</p>
+      <p style="margin:0 auto">Join us for free social chess or book one-to-one coaching at Brompton Library.</p>
     </div>
   </section>
   <div class="container section">
     <h2 style="font-size:22px;margin-bottom:18px">Find a session</h2>
     <div class="egrid">
-      <div class="ecard">
-        <div class="top"><span class="pill">Eventbrite</span><span class="pill pill-free">Free</span></div>
-        <h3>Social Chess Sessions</h3>
-        <div class="desc">See upcoming dates, venue details and free tickets on the RBKC Chess Community organiser page.</div>
+      <article class="ecard">
+        <img src="images/club-game.webp" alt="Two club members playing chess beside an analogue clock" width="1000" height="587" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px;margin-bottom:16px">
+        <div class="top"><span class="pill">Conversation Corner</span><span class="pill pill-free">Free</span></div>
+        <h3>Tuesday Social Chess</h3>
+        <div class="desc">Learn the basics or play casual games with local players. All levels welcome.</div>
         <div class="meta">
-          <a class="btn btn-gold" href="https://www.eventbrite.co.uk/o/rbkc-chess-community-122059855632">View events on Eventbrite <span aria-hidden="true">→</span></a>
+          <div id="social-chess-date"><time datetime="2026-12-15T18:00:00+00:00">Tuesday 15 December 2026</time> · 6–8 pm</div>
+          <div>Lillie Road, West Brompton, SW6 · opposite Hotel Lily</div>
+          <div id="social-chess-booking">
+            <a id="social-chess-ticket-link" class="btn btn-gold" href="https://www.eventbrite.co.uk/e/2006361705872/">Get free tickets <span aria-hidden="true">→</span></a>
+            <button id="social-chess-checkout" class="btn btn-gold" type="button" style="display:none">Get free tickets <span aria-hidden="true">→</span></button>
+          </div>
+          <a href="https://www.eventbrite.co.uk/o/rbkc-chess-community-122059855632">View all events on Eventbrite</a>
         </div>
-      </div>
+      </article>
       <div class="ecard"><div class="top"><span class="pill">Brompton Library</span><span class="pill pill-gold">First lesson free</span></div><h3>1-2-1 Chess Sessions</h3><div class="desc">Booked one-to-one coaching sessions, individually scheduled.</div><div class="meta"><div>📅 Every Tuesday, 5:00 PM – 6:30 PM · via booking</div><div>📍 Old Brompton Road, SW5 0DQ</div><div>✉ admin@rbkc-chess.co.uk</div></div></div>
     </div>
   </div>
@@ -310,6 +317,36 @@
     });
     dialog.querySelector(".image-viewer-close").addEventListener("click", () => dialog.close ? dialog.close() : dialog.removeAttribute("open"));
     dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close ? dialog.close() : dialog.removeAttribute("open"); });
+  })();
+</script>
+<script>
+  (() => {
+    const booking = document.getElementById("social-chess-booking");
+    if (Date.now() >= Date.parse("2026-12-15T18:00:00+00:00")) {
+      booking.hidden = true;
+      document.getElementById("social-chess-date").textContent = "Tuesdays, 6–8 pm";
+      return;
+    }
+
+    const script = document.createElement("script");
+    script.src = "https://www.eventbrite.com/static/widgets/eb_widgets.js";
+    script.addEventListener("load", () => {
+      if (!window.EBWidgets?.createWidget) return;
+      const button = document.getElementById("social-chess-checkout");
+      try {
+        window.EBWidgets.createWidget({
+          widgetType: "checkout",
+          eventId: "2006361705872",
+          modal: true,
+          modalTriggerElementId: button.id
+        });
+      } catch {
+        return;
+      }
+      button.style.display = "";
+      document.getElementById("social-chess-ticket-link").style.display = "none";
+    });
+    document.head.appendChild(script);
   })();
 </script>
 </body>
