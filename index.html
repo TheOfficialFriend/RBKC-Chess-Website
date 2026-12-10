@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800&family=Barlow+Condensed:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=poster-type-20261210">
+<link rel="stylesheet" href="styles.css?v=mobile-layout-20261210">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -95,9 +95,9 @@
       <div><b>RBKC Chess</b><span>Community · Est. 2024</span></div>
     </div>
     <div class="tabs" id="tabs">
-      <div class="tab active" data-view="home">Home</div>
-      <div class="tab" data-view="events">Events</div>
-      <div class="tab" data-view="gallery">Gallery</div>
+      <button type="button" class="tab active" data-view="home">Home</button>
+      <button type="button" class="tab" data-view="events">Events</button>
+      <button type="button" class="tab" data-view="gallery">Gallery</button>
       <a class="tab" href="chess-intelligence.html">Chess Intelligence</a>
     </div>
     
@@ -172,7 +172,7 @@
         <span class="currentpill">Current Venue</span>
         <h3>Conversation Corner</h3>
         <div class="meta">
-          <div>Lillie Road, West Brompton, SW6<br>Opposite Hotel Lily, near the Empress State Building</div><div><a href="https://maps.google.com/?q=Lillie+Road+SW6+London" target="_blank" rel="noopener noreferrer">Get directions ↗</a></div>
+          <div>Lillie Road, West Brompton, SW6<br>Opposite Hotel Lily, near the Empress State Building</div><div><a href="https://www.google.co.uk/maps/place/RBKC+Chess+Community/@51.4850509,-0.235472,12z/data=!4m10!1m2!2m1!1srbkc+chess+community!3m6!1s0x48760f90853d1cb5:0xd21dfeea0af6344a!8m2!3d51.486643!4d-0.1983053!16s%2Fg%2F11zxybd0fx" target="_blank" rel="noopener noreferrer">Get directions ↗</a></div>
           <div><strong>Free chess every Tuesday, 6–8 pm</strong></div>
           <div><a href="https://earlscourt.com/" target="_blank" rel="noopener noreferrer" style="text-decoration: underline; text-underline-offset: .2em;">See what the Earls Court community has to offer <span aria-hidden="true">↗</span></a></div>
         </div>
@@ -203,15 +203,15 @@
   <div class="container view-return">
     <button class="btn" type="button" onclick="showView('home'); document.getElementById('home-title').focus({preventScroll:true})"><span aria-hidden="true">←</span> Back to home</button>
   </div>
-  <section class="hero" style="min-height:280px"><div class="scrim" style="background:linear-gradient(135deg,#0b2344,#17375e)"></div>
-    <div class="container hero-inner" style="max-width:100%;text-align:center;padding:60px 0">
+  <section class="hero events-hero"><div class="scrim" style="background:linear-gradient(135deg,#0b2344,#17375e)"></div>
+    <div class="container hero-inner" style="max-width:100%;text-align:center">
       <span class="badge">Calendar</span>
       <h1 style="font-size:34px">Upcoming Events</h1>
       <p style="margin:0 auto">Join us for free social chess or book one-to-one coaching at Brompton Library.</p>
     </div>
   </section>
-  <div class="container section">
-    <h2 style="font-size:22px;margin-bottom:18px">Find a session</h2>
+  <div class="container section events-list">
+    <h2>Find a session</h2>
     <div class="egrid">
       <article class="ecard">
         <img src="images/club-game.webp" alt="Two club members playing chess beside an analogue clock" width="1000" height="587" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px;margin-bottom:16px">
@@ -220,23 +220,23 @@
         <div class="desc">Learn the basics or play casual games with local players. All levels welcome.</div>
         <div class="meta">
           <div id="social-chess-date"><time datetime="2026-12-15T18:00:00+00:00">Tuesday 15 December 2026</time> · 6–8 pm</div>
-          <div><a href="https://www.google.co.uk/maps/place/RBKC+Chess+Community/@51.4850509,-0.235472,12z/data=!4m10!1m2!2m1!1srbkc+chess+community!3m6!1s0x48760f90853d1cb5:0xd21dfeea0af6344a!8m2!3d51.486643!4d-0.1983053!16s%2Fg%2F11zxybd0fx">Lillie Road, West Brompton, SW6 · opposite Hotel Lily (Google Maps)</a></div>
-          <div id="social-chess-booking">
-            <a id="social-chess-ticket-link" class="btn btn-gold" href="https://www.eventbrite.co.uk/e/2006361705872/">Get free tickets <span aria-hidden="true">→</span></a>
-            <button id="social-chess-checkout" class="btn btn-gold" type="button" style="display:none">Get free tickets <span aria-hidden="true">→</span></button>
-          </div>
-          <div>
+          <p class="event-location">Lillie Road, West Brompton, SW6 · opposite Hotel Lily <a class="event-directions" href="https://www.google.co.uk/maps/place/RBKC+Chess+Community/@51.4850509,-0.235472,12z/data=!4m10!1m2!2m1!1srbkc+chess+community!3m6!1s0x48760f90853d1cb5:0xd21dfeea0af6344a!8m2!3d51.486643!4d-0.1983053!16s%2Fg%2F11zxybd0fx">Get directions on Google Maps</a></p>
+          <div class="event-actions">
+            <div id="social-chess-booking">
+              <a id="social-chess-ticket-link" class="btn btn-gold" href="https://www.eventbrite.co.uk/e/2006361705872/">Get free tickets <span aria-hidden="true">→</span></a>
+              <button id="social-chess-checkout" class="btn btn-gold" type="button" style="display:none">Get free tickets <span aria-hidden="true">→</span></button>
+            </div>
             <button id="social-chess-share" class="btn btn-outline" type="button" hidden style="display:none">Share event</button>
-            <span id="social-chess-share-feedback" role="status"></span>
-            <label id="social-chess-share-copy" hidden>Copy this event link
-              <input type="url" readonly value="https://www.eventbrite.co.uk/e/2006361705872/">
-            </label>
           </div>
-          <p id="social-chess-status"><a href="https://www.eventbrite.co.uk/e/2006361705872/">Check event status on Eventbrite</a> for the latest schedule and ticket availability.</p>
+          <span id="social-chess-share-feedback" role="status"></span>
+          <label id="social-chess-share-copy" hidden>Copy this event link
+            <input type="url" readonly value="https://www.eventbrite.co.uk/e/2006361705872/">
+          </label>
+          <p id="social-chess-status"><a href="https://www.eventbrite.co.uk/e/2006361705872/">Check event status on Eventbrite</a></p>
           <a href="https://www.eventbrite.co.uk/o/rbkc-chess-community-122059855632">View all events on Eventbrite</a>
         </div>
       </article>
-      <div class="ecard"><div class="top"><span class="pill">Brompton Library</span><span class="pill pill-gold">First lesson free</span></div><h3>1-2-1 Chess Sessions</h3><div class="desc">Booked one-to-one coaching sessions, individually scheduled.</div><div class="meta"><div>📅 Every Tuesday, 5:00 PM – 6:30 PM · via booking</div><div>📍 Old Brompton Road, SW5 0DQ</div><div>✉ admin@rbkc-chess.co.uk</div></div></div>
+      <div class="ecard"><div class="top"><span class="pill">Brompton Library</span><span class="pill pill-gold">First lesson free</span></div><h3>1-2-1 Chess Sessions</h3><div class="desc">Booked one-to-one coaching sessions, individually scheduled.</div><div class="meta"><div>📅 Every Tuesday, 5:00 PM – 6:30 PM · via booking</div><div>📍 Old Brompton Road, SW5 0DQ</div><div><a href="mailto:admin@rbkc-chess.co.uk">✉ admin@rbkc-chess.co.uk</a></div></div></div>
     </div>
   </div>
 </div>
