@@ -120,7 +120,6 @@ footer{background:var(--navy);color:rgba(255,255,255,.8);padding:50px 0 24px}
   .stats .grid,.vgrid,.egrid,.ggrid,.about-grid,.fgrid,.vfeatured{grid-template-columns:repeat(2,minmax(0,1fr))}
   .about-grid,.fgrid,.vfeatured{grid-template-columns:1fr}
   .hero h1{font-size:34px}
-  .tabs{display:none}
 }
 
 .ph{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -338,3 +337,58 @@ button, input, select, textarea { font-family: var(--font); }
 .currentpill, .pastbadge, .pill { font-size: .875rem; }
 .vcard .img .name { flex-wrap: wrap; gap: 4px 8px; }
 .vcard .body, .fgrid a { overflow-wrap: anywhere; }
+
+
+.tab { background: transparent; }
+.events-hero { min-height: 280px; }
+.events-hero .hero-inner { padding: 60px 20px; }
+.events-list { padding-inline: 20px; }
+.events-list h2 { font-size: 1.375rem; margin-bottom: 16px; }
+.events-list .ecard { min-width: 0; }
+.events-list .ecard h3 { font-size: 1.25rem; line-height: 1.2; }
+.events-list .meta { gap: 8px; }
+.events-list .meta a:not(.btn), .fgrid a[href] {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.events-list .meta .event-directions {
+  display: block;
+  width: fit-content;
+  min-height: 44px;
+  padding-block: 9px;
+  color: var(--navy);
+  font-weight: 700;
+}
+.events-list .meta .event-actions { flex-wrap: wrap; gap: 8px; }
+.event-actions .btn { min-height: 44px; justify-content: center; padding: 9px 14px; }
+#social-chess-share { border-color: var(--navy); background: transparent; color: var(--navy); }
+#social-chess-share-feedback:empty { display: none; }
+#social-chess-share-copy input { display: block; width: 100%; font: inherit; }
+
+@media (max-width: 860px) {
+  .navwrap { display: block; height: auto; overflow: visible; padding: 8px 12px 4px; }
+  .brand-mark { width: 36px; height: 36px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 0 4px; margin-top: 4px; }
+  .tab { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 8px; font-size: .875rem; }
+}
+
+@media (max-width: 600px) {
+  .events-hero { min-height: 0; }
+  .events-hero .hero-inner { padding-block: 26px; }
+  .events-hero h1 { margin: 12px 0; }
+  .events-list { padding: 24px 16px 32px; }
+  #events .egrid { gap: 14px; }
+  .events-list .ecard { padding: 14px; }
+  .events-list .ecard .desc, .events-list .ecard .meta { line-height: 1.45; }
+  .event-actions #social-chess-booking { flex: 1 0 100%; }
+  .event-actions #social-chess-booking .btn { width: 100%; }
+  #home .cta { padding-block: 30px; }
+  #home .cta .btn { justify-content: center; padding-inline: 12px; }
+  #home .cta p { margin-bottom: 16px; }
+  footer { padding: 24px 0 16px; }
+  .fgrid { gap: 14px; }
+  .fgrid h3 { margin-bottom: 4px; }
+  .fgrid a { margin-bottom: 3px; line-height: 1.4; }
+  .fgrid a[href] { padding-block: 6px; }
+  .fbottom { margin-top: 16px; padding-top: 12px; gap: 4px; }
+}
