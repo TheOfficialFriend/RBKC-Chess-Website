@@ -225,6 +225,13 @@
             <a id="social-chess-ticket-link" class="btn btn-gold" href="https://www.eventbrite.co.uk/e/2006361705872/">Get free tickets <span aria-hidden="true">→</span></a>
             <button id="social-chess-checkout" class="btn btn-gold" type="button" style="display:none">Get free tickets <span aria-hidden="true">→</span></button>
           </div>
+          <div>
+            <button id="social-chess-share" class="btn btn-outline" type="button" hidden style="display:none">Share event</button>
+            <span id="social-chess-share-feedback" role="status"></span>
+            <label id="social-chess-share-copy" hidden>Copy this event link
+              <input type="url" readonly value="https://www.eventbrite.co.uk/e/2006361705872/">
+            </label>
+          </div>
           <p id="social-chess-status"><a href="https://www.eventbrite.co.uk/e/2006361705872/">Check event status on Eventbrite</a> for the latest schedule and ticket availability.</p>
           <a href="https://www.eventbrite.co.uk/o/rbkc-chess-community-122059855632">View all events on Eventbrite</a>
         </div>
@@ -322,6 +329,35 @@
 </script>
 <script>
   (() => {
+    const share = document.getElementById("social-chess-share");
+    const feedback = document.getElementById("social-chess-share-feedback");
+    const copy = document.getElementById("social-chess-share-copy");
+    const url = copy.querySelector("input").value;
+    share.hidden = false;
+    share.style.display = "";
+    share.addEventListener("click", async () => {
+      feedback.textContent = "";
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "Tuesday Social Chess | RBKC Chess Community",
+            text: "Free social chess on Tuesday 15 December, 6–8 pm, at Conversation Corner in West Brompton.",
+            url
+          });
+          return;
+        } catch (error) {
+          if (error.name === "AbortError") return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        feedback.textContent = "Event link copied.";
+      } catch {
+        copy.hidden = false;
+        copy.querySelector("input").select();
+      }
+    });
+
     const booking = document.getElementById("social-chess-booking");
     if (Date.now() >= Date.parse("2026-12-15T18:00:00+00:00")) {
       booking.hidden = true;
