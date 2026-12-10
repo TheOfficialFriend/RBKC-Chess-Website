@@ -225,6 +225,7 @@
             <a id="social-chess-ticket-link" class="btn btn-gold" href="https://www.eventbrite.co.uk/e/2006361705872/">Get free tickets <span aria-hidden="true">→</span></a>
             <button id="social-chess-checkout" class="btn btn-gold" type="button" style="display:none">Get free tickets <span aria-hidden="true">→</span></button>
           </div>
+          <p id="social-chess-status"><a href="https://www.eventbrite.co.uk/e/2006361705872/">Check event status on Eventbrite</a> for the latest schedule and ticket availability.</p>
           <a href="https://www.eventbrite.co.uk/o/rbkc-chess-community-122059855632">View all events on Eventbrite</a>
         </div>
       </article>
@@ -324,7 +325,7 @@
     const booking = document.getElementById("social-chess-booking");
     if (Date.now() >= Date.parse("2026-12-15T18:00:00+00:00")) {
       booking.hidden = true;
-      document.getElementById("social-chess-date").textContent = "Tuesdays, 6–8 pm";
+      document.getElementById("social-chess-status").prepend("Online registration for 15 December has closed. ");
       return;
     }
 
