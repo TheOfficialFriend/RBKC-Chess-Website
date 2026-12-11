@@ -163,6 +163,17 @@
   .vcard[open] > summary::after { content: "−"; }
   .venues .vcard > summary.img:focus-visible { outline-offset: -4px; }
 
+  .about-section-label {
+    width: fit-content;
+    margin: 0 auto clamp(20px, 4vw, 36px);
+    padding: .2em .75em .3em;
+    border-bottom: 3px solid var(--ink-orange);
+    color: var(--navy);
+    font: 800 clamp(1.35rem, 3vw, 1.85rem)/1.1 var(--display);
+    letter-spacing: .08em;
+    text-align: center;
+    text-transform: uppercase;
+  }
   .events-list .ecard h3 {
     font-family: "Barlow Condensed", sans-serif;
     font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
@@ -244,10 +255,11 @@
        alt="Photos of RBKC Chess Community members playing chess alongside the club crest."
        width="1800" height="720" loading="lazy" style="display:block;width:100%;height:auto">
 
-  <section class="section"><div class="container about-grid">
+  <section class="section" aria-labelledby="about-title">
+    <p class="about-section-label">About Us</p>
+    <div class="container about-grid">
     <div>
-      <span class="eyebrow">About Us</span>
-      <h2>Find your people over a game of chess</h2>
+      <h2 id="about-title">Find your people over a game of chess</h2>
       <p>Since 2024, RBKC Chess Community has brought neighbours together over chess across the Royal Borough of Kensington and Chelsea. Come to Conversation Corner in West Brompton, near Earl’s Court, for free games every Tuesday from 6 to 8 pm. Play your first game or pull up a chair for a challenge.</p>
     </div>
     <div class="imggrid">
