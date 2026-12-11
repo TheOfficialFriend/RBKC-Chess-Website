@@ -84,6 +84,38 @@
 }
 </script>
 
+<style>
+  .navwrap { position: relative; display: flex; overflow: visible; }
+  .site-menu summary {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 44px;
+    padding: 0 .75rem;
+    color: var(--navy);
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+  .site-menu summary::-webkit-details-marker { display: none; }
+  .site-menu summary::after { content: "▾"; }
+  .site-menu[open] summary::after { content: "▴"; }
+  .site-menu .tabs {
+    position: absolute;
+    z-index: 1;
+    top: 100%;
+    right: 12px;
+    display: grid;
+    min-width: 12rem;
+    margin: 0;
+    padding: .4rem;
+    border: 1px solid var(--navy);
+    background: var(--card);
+    box-shadow: 3px 3px 0 var(--navy);
+  }
+  .site-menu:not([open]) .tabs { display: none; }
+  .site-menu .tab { display: flex; align-items: center; min-height: 44px; text-align: left; }
+</style>
 </head>
 <body>
 
@@ -93,12 +125,15 @@
       <img src="images/crest.webp" alt="" class="brand-mark" width="44" height="44">
       <div><b>RBKC Chess</b><span>Community · Est. 2024</span></div>
     </div>
-    <div class="tabs" id="tabs">
-      <button type="button" class="tab active" data-view="home">Home</button>
-      <button type="button" class="tab" data-view="events">Events</button>
-      <button type="button" class="tab" data-view="gallery">Gallery</button>
-      <a class="tab" href="chess-intelligence.html">Chess Intelligence</a>
-    </div>
+    <details class="site-menu" id="site-menu">
+      <summary>Menu</summary>
+      <div class="tabs" id="tabs">
+        <button type="button" class="tab active" data-view="home">Home</button>
+        <button type="button" class="tab" data-view="events">Events</button>
+        <button type="button" class="tab" data-view="gallery">Gallery</button>
+        <a class="tab" href="chess-intelligence.html">Chess Intelligence</a>
+      </div>
+    </details>
     
   </div>
 </nav>
@@ -292,6 +327,25 @@
   <figure><img id="image-viewer-photo" alt=""><figcaption><strong id="image-viewer-title"></strong><span id="image-viewer-description"></span></figcaption></figure>
 </dialog>
 <script src="script.js"></script>
+<script>
+  (() => {
+    const menu = document.getElementById("site-menu");
+    const toggle = menu.querySelector("summary");
+    menu.addEventListener("click", event => {
+      if (!event.target.closest("button[data-view]")) return;
+      menu.open = false;
+      toggle.focus();
+    });
+    document.addEventListener("click", event => {
+      if (menu.open && !menu.contains(event.target)) menu.open = false;
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key !== "Escape" || !menu.open) return;
+      menu.open = false;
+      toggle.focus();
+    });
+  })();
+</script>
 <script>
   (() => {
     const dialog = document.getElementById("image-viewer");
