@@ -443,6 +443,9 @@
 <script src="script.js"></script>
 <script>
   (() => {
+    const requestedView = new URLSearchParams(window.location.search).get("view");
+    if (requestedView === "events" || requestedView === "gallery") showView(requestedView);
+
     const menu = document.getElementById("site-menu");
     const toggle = menu.querySelector("summary");
     menu.addEventListener("click", event => {
