@@ -26,6 +26,38 @@
       body.ci-analysis-expanded .ci-analysis-close{display:flex;position:fixed;top:max(10px,env(safe-area-inset-top));left:10px;z-index:10001;min-height:42px;padding:8px 14px;border:0;border-radius:8px;background:#1d3557;color:#fff;font:600 15px var(--font);box-shadow:0 2px 10px #0003}
     }
   </style>
+  <style>
+  .navwrap { position: relative; display: flex; overflow: visible; }
+  .site-menu summary {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 44px;
+    padding: 0 .75rem;
+    color: var(--navy);
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+  .site-menu summary::-webkit-details-marker { display: none; }
+  .site-menu summary::after { content: "▾"; }
+  .site-menu[open] summary::after { content: "▴"; }
+  .site-menu .tabs {
+    position: absolute;
+    z-index: 1;
+    top: 100%;
+    right: 12px;
+    display: grid;
+    min-width: 12rem;
+    margin: 0;
+    padding: .4rem;
+    border: 1px solid var(--navy);
+    background: var(--card);
+    box-shadow: 3px 3px 0 var(--navy);
+  }
+  .site-menu:not([open]) .tabs { display: none; }
+  .site-menu .tab { display: flex; align-items: center; min-height: 44px; text-align: left; }
+  </style>
 </head>
 <body>
   <nav>
@@ -34,17 +66,19 @@
         <img src="images/crest.webp" alt="" class="brand-mark" width="44" height="44">
         <div><b>RBKC Chess</b><span>Community · Est. 2024</span></div>
       </a>
-      <div class="tabs chess-tabs">
-        <a class="tab" href="index.html">Home</a>
-        <a class="tab active" href="chess-intelligence.html" aria-current="page">Chess Intelligence</a>
-      </div>
+      <details class="site-menu" id="site-menu">
+        <summary>Menu</summary>
+        <div class="tabs">
+          <a class="tab" href="index.html">Home</a>
+          <a class="tab active" href="chess-intelligence.html" aria-current="page">Chess Intelligence</a>
+        </div>
+      </details>
     </div>
   </nav>
 
   <main>
     <section class="ci-hero">
       <div class="container ci-hero-inner">
-        <a class="btn btn-outline-light" href="./" style="display:table;margin:0 auto 18px"><span aria-hidden="true">←</span> Back to home</a>
         <span class="badge">RBKC Chess Community</span>
         <h1>Chess <em>Intelligence</em></h1>
         <p>Search for players and review games from the RBKC Chess Community Lichess study.</p>
@@ -108,6 +142,19 @@
   <script src="chess-intelligence.js?v=player-search-20261108-3"></script>
   <script>
     (()=>{const open=document.getElementById("open-analysis-board"),close=document.getElementById("close-analysis-board");if(!open||!close)return;open.addEventListener("click",()=>document.body.classList.add("ci-analysis-expanded"));close.addEventListener("click",()=>document.body.classList.remove("ci-analysis-expanded"));document.addEventListener("keydown",e=>{if(e.key==="Escape")document.body.classList.remove("ci-analysis-expanded")})})();
+  </script>
+  <script>
+    (() => {
+      const menu = document.getElementById("site-menu");
+      document.addEventListener("click", event => {
+        if (menu.open && !menu.contains(event.target)) menu.open = false;
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key !== "Escape" || !menu.open) return;
+        menu.open = false;
+        menu.querySelector("summary").focus();
+      });
+    })();
   </script>
 </body>
 </html>
