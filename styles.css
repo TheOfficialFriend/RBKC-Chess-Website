@@ -235,11 +235,36 @@ footer{background:var(--navy);color:rgba(255,255,255,.8);padding:50px 0 24px}
   --muted: #4e5563;
   --border: #cdb998;
   --ink-orange: #a2370c;
-  --font: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --font: 'Barlow', system-ui, sans-serif;
   --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
 }
 body { color: var(--navy); }
-h1, h2, h3 { font-family: var(--font); }
+h1, h2, h3, .stats .num, .vcard .img .name, .fgrid h3 { font-family: var(--display); }
+.tab, .btn, .site-menu summary { font-family: var(--display); letter-spacing: .035em; }
+.founder-note { text-align: center; }
+.founder-note blockquote {
+  max-width: 44ch;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+}
+.founder-note blockquote p {
+  font-family: 'DM Serif Text', Georgia, serif;
+  font-size: clamp(1.2rem, 2.75vw, 1.65rem);
+  line-height: 1.45;
+}
+.founder-note .invitation { display: block; margin-top: .65em; }
+.founder-note .invitation strong { color: var(--ink-orange); }
+.founder-note .founder b { font: 800 1.35rem/1.1 var(--display); letter-spacing: .025em; }
+.founder-note .founder span { margin-top: .25em; }
+.about-grid .community-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 12px;
+  border: 3px solid var(--card);
+  box-shadow: 3px 3px 0 var(--navy);
+}
 :where(a, button, [tabindex]):focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
