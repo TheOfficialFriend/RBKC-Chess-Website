@@ -115,6 +115,20 @@
   }
   .site-menu:not([open]) .tabs { display: none; }
   .site-menu .tab { display: flex; align-items: center; min-height: 44px; text-align: left; }
+  #home .poster-copy .poster-location {
+    display: inline-block;
+    margin-top: .65rem;
+    padding: .22em .55em .3em;
+    border-left: 4px solid var(--ink-orange);
+    background: var(--navy);
+    color: #fff4dd;
+    font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
 </style>
 </head>
 <body>
@@ -145,7 +159,7 @@
       <div class="poster-copy">
         <p class="poster-masthead">RBKC Chess Community</p>
         <h1 id="home-title" tabindex="-1">Chess for everyone</h1>
-        <p><strong style="color:#000">in Kensington and Chelsea</strong></p>
+        <p class="poster-location">in Kensington and Chelsea</p>
         <img src="images/crest.webp" alt="RBKC Chess Community crest" width="176" height="176" style="display:block;width:clamp(128px,16vw,176px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;margin:20px auto 0">
       </div>
       <figure class="poster-photo">
