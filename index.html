@@ -141,6 +141,28 @@
     letter-spacing: .06em;
     text-transform: uppercase;
   }
+  #other-venues-title + .vgrid { align-items: start; }
+  .venues .vcard > summary.img { display: block; cursor: pointer; list-style: none; }
+  .vcard > summary::-webkit-details-marker { display: none; }
+  .vcard > summary .name { right: 48px; }
+  .vcard > summary::after {
+    content: "+";
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: white;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .vcard[open] > summary::after { content: "−"; }
+  .venues .vcard > summary.img:focus-visible { outline-offset: -4px; }
+
   .events-list .ecard h3 {
     font-family: "Barlow Condensed", sans-serif;
     font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
@@ -269,9 +291,30 @@
     <section aria-labelledby="other-venues-title" style="padding:clamp(12px, 3vw, 26px);background:var(--card);border:1px solid rgba(0,0,0,.15);border-radius:4px">
       <h3 id="other-venues-title" style="margin-bottom:16px">Other venues and sessions</h3>
       <div class="vgrid">
-        <div class="vcard" style="opacity:1"><div class="img"><img src="images/brompton-venue.jpg" style="width:100%;height:100%;object-fit:cover"><div class="ov"></div><div class="name">Brompton Library <span class="pastbadge" style="background:var(--gold);color:#2b2409">1-2-1 sessions</span></div></div><div class="body">Old Brompton Road, SW5 0DQ · 1-2-1 sessions via booking · First lesson free · Book via admin@rbkc-chess.co.uk</div></div>
-        <div class="vcard"><div class="img"><img src="images/chelsea-venue.jpg" style="width:100%;height:100%;object-fit:cover;filter:grayscale(35%)"><div class="ov"></div><div class="name">Chelsea Library <span class="pastbadge">Past venue</span></div></div><div class="body">363 Kings Road, SW3 5ES · Chess Club ran Thursdays 5:30–6:30pm, all ages welcome</div></div>
-        <div class="vcard"><div class="img"><img src="images/hub-featured.jpg" style="width:100%;height:100%;object-fit:cover"><div class="ov"></div><div class="name">Earls Court Community Hub <span class="pastbadge">Past venue</span></div></div><div class="body">1A Aisgill Ave, W14 9NF · Former home of weekly game nights</div></div>
+        <details class="vcard" style="opacity:1">
+          <summary class="img">
+            <img src="images/brompton-venue.jpg" style="width:100%;height:100%;object-fit:cover" alt="">
+            <span class="ov" aria-hidden="true"></span>
+            <span class="name">Brompton Library <span class="pastbadge" style="background:var(--gold);color:#2b2409">1-2-1 sessions</span></span>
+          </summary>
+          <div class="body">Old Brompton Road, SW5 0DQ · 1-2-1 sessions via booking · First lesson free · Book via admin@rbkc-chess.co.uk</div>
+        </details>
+        <details class="vcard">
+          <summary class="img">
+            <img src="images/chelsea-venue.jpg" style="width:100%;height:100%;object-fit:cover;filter:grayscale(35%)" alt="">
+            <span class="ov" aria-hidden="true"></span>
+            <span class="name">Chelsea Library <span class="pastbadge">Past venue</span></span>
+          </summary>
+          <div class="body">363 Kings Road, SW3 5ES · Chess Club ran Thursdays 5:30–6:30pm, all ages welcome</div>
+        </details>
+        <details class="vcard">
+          <summary class="img">
+            <img src="images/hub-featured.jpg" style="width:100%;height:100%;object-fit:cover" alt="">
+            <span class="ov" aria-hidden="true"></span>
+            <span class="name">Earls Court Community Hub <span class="pastbadge">Past venue</span></span>
+          </summary>
+          <div class="body">1A Aisgill Ave, W14 9NF · Former home of weekly game nights</div>
+        </details>
       </div>
     </section>
   </div></section>
@@ -402,7 +445,7 @@
     const title = document.getElementById("image-viewer-title");
     const description = document.getElementById("image-viewer-description");
     if (!dialog || !photo) return;
-    const cards = document.querySelectorAll(".venues .vfeatured .img, .venues .vcard .img, .gph");
+    const cards = document.querySelectorAll(".venues .vfeatured .img, .gph");
     cards.forEach((card, index) => {
       const image = card.querySelector("img");
       if (!image) return;
