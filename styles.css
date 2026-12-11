@@ -342,7 +342,7 @@ button, input, select, textarea { font-family: var(--font); }
 .tab { background: transparent; }
 .events-hero {
   min-height: 280px;
-  background: var(--navy) url("images/club-game.webp") center 48% / cover no-repeat;
+  background: var(--navy) url("images/club-heritage-banner.png") center 48% / cover no-repeat;
 }
 .events-hero .scrim {
   background: linear-gradient(90deg, rgba(11, 35, 68, .70), rgba(11, 35, 68, .84) 50%, rgba(11, 35, 68, .70));
