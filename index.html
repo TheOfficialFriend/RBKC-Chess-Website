@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>RBKC Chess Community | Free Chess in Kensington and Chelsea</title>
-<meta name="description" content="Free weekly chess game night every Tuesday 6-8pm at our Lillie Road venue in West Brompton, opposite Hotel Lily. Plus 1-2-1 chess sessions at Brompton Library. RBKC Chess Community, Kensington and Chelsea.">
+<title>RBKC Chess Community | Chess in Kensington, Chelsea &amp; near Earl’s Court</title>
+<meta name="description" content="Play free social chess near Earl’s Court every Tuesday, 6–8 pm, at Conversation Corner in West Brompton. Open to all levels across Kensington and Chelsea.">
 <link rel="canonical" href="https://rbkc-chess.co.uk/">
 <link rel="icon" type="image/jpeg" href="images/crest.webp">
 <meta property="og:type" content="website">
 <meta property="og:title" content="RBKC Chess Community">
-<meta property="og:description" content="Free weekly chess game night every Tuesday 6-8pm at our Lillie Road venue in West Brompton, opposite Hotel Lily.">
+<meta property="og:description" content="Play free social chess near Earl’s Court every Tuesday, 6–8 pm, at Conversation Corner in West Brompton. Open to all levels across Kensington and Chelsea.">
 <meta property="og:url" content="https://rbkc-chess.co.uk/">
 <meta property="og:image" content="https://rbkc-chess.co.uk/images/hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@
   "url": "https://rbkc-chess.co.uk/",
   "logo": "https://rbkc-chess.co.uk/images/crest.webp",
   "image": "https://rbkc-chess.co.uk/images/hero.jpg",
-  "description": "Free weekly chess game night every Tuesday 6-8pm at our Lillie Road venue in West Brompton, opposite Hotel Lily, plus 1-2-1 chess sessions at Brompton Library.",
+  "description": "Play free social chess near Earl’s Court every Tuesday, 6–8 pm, at Conversation Corner in West Brompton. Open to all levels across Kensington and Chelsea.",
   "founder": {
     "@type": "Person",
     "name": "Leonel Mbaho"
@@ -85,7 +85,19 @@
 </script>
 
 <style>
-  .navwrap { position: relative; display: flex; overflow: visible; }
+  .site-nav .navwrap {
+    position: relative;
+    display: flex;
+    min-height: 60px;
+    height: auto;
+    padding: 8px clamp(16px, 3vw, 24px);
+    overflow: visible;
+  }
+  .site-nav .brand { min-width: 0; white-space: normal; }
+  .site-nav .brand b { display: block; font-size: clamp(1.1rem, 3.5vw, 1.35rem); line-height: 1.05; }
+  .site-nav .site-menu { flex: none; }
+  #home .poster-hero { margin-block-start: clamp(14px, 2vw, 24px); }
+  #home .poster-session { margin-top: .75rem; font-weight: 600; }
   .site-menu summary {
     display: flex;
     align-items: center;
@@ -157,11 +169,11 @@
 </head>
 <body>
 
-<nav>
+<nav class="site-nav" aria-label="Main navigation">
   <div class="container navwrap">
     <div class="brand">
       <img src="images/crest.webp" alt="" class="brand-mark" width="44" height="44">
-      <div><b>RBKC Chess</b><span>Community · Est. 2024</span></div>
+      <b>RBKC Chess Community</b>
     </div>
     <details class="site-menu" id="site-menu">
       <summary>Menu</summary>
@@ -184,6 +196,7 @@
         <p class="poster-masthead">RBKC Chess Community</p>
         <h1 id="home-title" tabindex="-1">Chess for everyone</h1>
         <p class="poster-location">in Kensington and Chelsea</p>
+        <p class="poster-session">Free Tuesday chess near Earl’s Court</p>
         <img src="images/crest.webp" alt="RBKC Chess Community crest" width="176" height="176" style="display:block;width:clamp(128px,16vw,176px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;margin:20px auto 0">
       </div>
       <figure class="poster-photo">
@@ -212,8 +225,8 @@
   <section class="section"><div class="container about-grid">
     <div>
       <span class="eyebrow">About Us</span>
-      <h2>Chess Without Boundaries</h2>
-      <p>RBKC Chess Community brings chess to people across the Royal Borough of Kensington and Chelsea. Since 2024 we've run coaching and open sessions for complete beginners through to experienced players, in spaces where everyone is welcome at the board.</p>
+      <h2>Find your people over a game of chess</h2>
+      <p>Since 2024, RBKC Chess Community has brought neighbours together over chess across the Royal Borough of Kensington and Chelsea. Come to Conversation Corner in West Brompton, near Earl’s Court, for free games every Tuesday from 6 to 8 pm. Play your first game or pull up a chair for a challenge.</p>
     </div>
     <div class="imggrid">
       <img src="images/hub-signage.jpg" style="border-radius:12px;height:170px;width:100%;object-fit:cover;box-shadow:0 6px 18px rgba(0,0,0,.1)">
