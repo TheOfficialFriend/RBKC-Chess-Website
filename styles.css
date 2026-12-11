@@ -109,12 +109,12 @@ nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);backdrop-f
 .gph .feat{position:absolute;top:8px;right:8px;background:var(--gold);color:#2b2409;font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px}
 .gph .past{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.55);color:#fff;font-size:9.5px;font-weight:600;padding:2px 7px;border-radius:6px}
 
-footer{background:var(--navy);color:rgba(255,255,255,.8);padding:50px 0 24px}
+footer{background:var(--navy);color:rgba(255,255,255,.8);padding:22px 0 16px}
 .fgrid>div{min-width:0}
 .fgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:36px;min-width:0}
 .fgrid h3{color:var(--gold);font-size:14px;margin-bottom:14px;font-family:var(--font)}
 .fgrid a{display:block;color:rgba(255,255,255,.75);font-size:13px;margin-bottom:9px;overflow-wrap:anywhere}
-.fbottom{border-top:1px solid rgba(255,255,255,.15);margin-top:30px;padding-top:18px;display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.55);flex-wrap:wrap;gap:10px}
+.fbottom{border-top:1px solid rgba(255,255,255,.15);margin-top:16px;padding-top:12px;display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.55);flex-wrap:wrap;gap:10px}
 
 @media(max-width:860px){
   .stats .grid,.vgrid,.egrid,.ggrid,.about-grid,.fgrid,.vfeatured{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -214,8 +214,10 @@ footer{background:var(--navy);color:rgba(255,255,255,.8);padding:50px 0 24px}
 .view-return .btn:hover { background: var(--navy-2); }
 #home .venues { background: #f3e9d4; }
 #home .venues h2 { color: var(--navy); }
-#home .cta { background: var(--navy); padding-inline: 20px; }
-#home .cta-logo { margin: 0 auto 18px; border: 1px solid var(--gold); border-radius: 50%; }
+#home .cta { background: var(--navy); padding: 30px 20px 24px; }
+#home .cta h2 { margin-bottom: 6px; }
+#home .cta p { margin-bottom: 14px; }
+#home .cta-logo { width: 48px; height: 48px; margin: 0 auto 8px; border: 1px solid var(--gold); border-radius: 50%; }
 @media (max-width: 1180px) {
   #home .poster-hero, .session-panel { margin-inline: clamp(10px, 3vw, 32px); }
 }
@@ -414,7 +416,7 @@ button, input, select, textarea { font-family: var(--font); }
   .events-list .ecard .desc, .events-list .ecard .meta { line-height: 1.45; }
   .event-actions #social-chess-booking { flex: 1 0 100%; }
   .event-actions #social-chess-booking .btn { width: 100%; }
-  #home .cta { padding-block: 30px; }
+  #home .cta { padding-block: 24px 20px; }
   #home .cta .btn { justify-content: center; padding-inline: 12px; }
   #home .cta p { margin-bottom: 16px; }
   footer { padding: 24px 0 16px; }
