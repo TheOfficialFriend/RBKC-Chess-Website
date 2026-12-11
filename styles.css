@@ -368,14 +368,13 @@ button, input, select, textarea { font-family: var(--font); }
 
 .tab { background: transparent; }
 .events-hero {
-  min-height: 280px;
-  background: var(--navy) url("images/club-heritage-banner.png") center 48% / cover no-repeat;
+  min-height: 0;
+  background: url("images/paper-grain.png"), var(--bg);
+  border-bottom: 3px solid var(--ink-orange);
 }
-.events-hero .scrim {
-  background: linear-gradient(90deg, rgba(11, 35, 68, .70), rgba(11, 35, 68, .84) 50%, rgba(11, 35, 68, .70));
-}
-.events-hero p { color: #fff; }
-.events-hero .hero-inner { padding: 60px 20px; }
+.events-hero h1 { color: var(--navy); }
+.events-hero p { color: var(--navy); }
+.events-hero .hero-inner { padding: 40px 20px; }
 .events-list { padding-inline: 20px; }
 .events-list h2 { font-size: 1.375rem; margin-bottom: 16px; }
 .events-list .ecard { min-width: 0; }
