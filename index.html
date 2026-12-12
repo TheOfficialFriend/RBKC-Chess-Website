@@ -377,11 +377,11 @@
             <div id="social-chess-booking">
               <a id="social-chess-ticket-link" class="btn btn-gold" href="https://www.eventbrite.co.uk/o/rbkc-chess-community-122059855632">See upcoming dates <span aria-hidden="true">→</span></a>
             </div>
-            <button id="social-chess-share" class="btn btn-outline" type="button" hidden style="display:none">Share event</button>
+            <button id="social-chess-share" class="btn btn-outline" type="button" hidden style="display:none">Share calendar</button>
           </div>
           <span id="social-chess-share-feedback" role="status"></span>
-          <label id="social-chess-share-copy" hidden>Copy this event link
-            <input type="url" readonly value="https://www.eventbrite.co.uk/e/2006361705872/">
+          <label id="social-chess-share-copy" hidden>Copy this calendar link
+            <input type="url" readonly>
           </label>
           <p id="social-chess-status" hidden>Online registration for 15 December has closed. You can still come along without a booking.</p>
         </div>
@@ -506,7 +506,9 @@
     const share = document.getElementById("social-chess-share");
     const feedback = document.getElementById("social-chess-share-feedback");
     const copy = document.getElementById("social-chess-share-copy");
-    const url = copy.querySelector("input").value;
+    const copyInput = copy.querySelector("input");
+    const url = document.getElementById("social-chess-ticket-link").href;
+    copyInput.value = url;
     share.hidden = false;
     share.style.display = "";
     share.addEventListener("click", async () => {
@@ -514,8 +516,8 @@
       if (navigator.share) {
         try {
           await navigator.share({
-            title: "Tuesday Social Chess | RBKC Chess Community",
-            text: "Free social chess on Tuesday 15 December, 6–8 pm, at Conversation Corner in West Brompton.",
+            title: "Social Chess Calendar | RBKC Chess Community",
+            text: "See upcoming free social chess sessions from RBKC Chess Community.",
             url
           });
           return;
@@ -525,16 +527,28 @@
       }
       try {
         await navigator.clipboard.writeText(url);
-        feedback.textContent = "Event link copied.";
+        feedback.textContent = "Calendar link copied.";
       } catch {
         copy.hidden = false;
-        copy.querySelector("input").select();
+        copyInput.select();
       }
     });
 
-    if (Date.now() >= Date.parse("2026-12-15T18:00:00+00:00")) {
-      document.getElementById("social-chess-status").hidden = false;
+    const status = document.getElementById("social-chess-status");
+    const startsAt = Date.parse("2026-12-15T18:00:00+00:00");
+    const endsAt = Date.parse("2026-12-15T20:00:00+00:00");
+    let noticeTimer;
+    function updateNotice() {
+      clearTimeout(noticeTimer);
+      const now = Date.now();
+      status.hidden = now < startsAt || now >= endsAt;
+      if (now < endsAt) {
+        const nextChange = now < startsAt ? startsAt : endsAt;
+        noticeTimer = setTimeout(updateNotice, Math.min(nextChange - now, 2147483647));
+      }
     }
+    updateNotice();
+    document.addEventListener("visibilitychange", updateNotice);
 
   })();
 </script>
