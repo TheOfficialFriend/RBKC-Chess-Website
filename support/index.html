@@ -15,6 +15,8 @@
 <h2>Add your support</h2>
 <small>Review your statement here, then send it from your email app.</small>
 <label>Full name<input id="person" required maxlength="90" pattern=".*\S.*" autocomplete="name"></label>
+<label>Email address<input id="email" type="email" autocomplete="email" maxlength="254" required pattern=".+@.+[.].+" title="Enter a full email address, for example name@example.com"></label>
+<small>Please send from this address. RBKC Chess Community will use it only to check your statement and flag duplicates. We won’t publish it or include it in the council statement.</small>
 <label>Your connection to Earl’s Court<select id="connection" required><option value="">Choose one</option><option>I live here</option><option>I work here</option><option>I study here</option><option>I visit</option><option>I represent a local group or business</option><option>Other local connection</option></select></label>
 <label>Why would you use the tables? (optional)<textarea id="note" rows="2" maxlength="240"></textarea></label>
 <label class="check"><input type="checkbox" required><span id="consent">I support the proposed three free outdoor chess tables in Earl’s Court. I agree that Leonel Mbaho may share my name, local connection, date and comments with the council for this application.</span></label>
@@ -23,14 +25,14 @@
 <p><b>One more step.</b> Open your email app and press Send. If it doesn’t open, copy your statement into an email to admin@rbkc-chess.co.uk.</p>
 <a class="action" id="send">Open email app →</a>
 <button class="secondary" id="copy">Copy statement</button><button class="secondary" id="edit">Edit details</button></section>
-<noscript>Email admin@rbkc-chess.co.uk with your name, local connection and a statement supporting three outdoor chess tables in Earl’s Court. Include permission to share it with the council for this application.</noscript>
-<p><small>The website does not save your entries. Leonel will see your email address when you send. To withdraw before submission, email <a href="mailto:admin@rbkc-chess.co.uk">admin@rbkc-chess.co.uk</a>.</small></p></article></main>
+<noscript>Email admin@rbkc-chess.co.uk with your name, email address for private checks, local connection and a statement supporting three outdoor chess tables in Earl’s Court. Include permission to share it with the council for this application.</noscript>
+<p><small>The website does not save your entries. Your contact details reach the club when you send your email. To withdraw before submission, email <a href="mailto:admin@rbkc-chess.co.uk">admin@rbkc-chess.co.uk</a>.</small></p></article></main>
 <script>
 const el=id=>document.getElementById(id),form=el('support');
 form.hidden=false;
 form.onsubmit=e=>{
  e.preventDefault();
- const message=[el('consent').textContent,el('person').value.trim(),el('connection').value,el('note').value.trim(),new Date().toLocaleDateString('en-GB',{timeZone:'Europe/London'})].filter(Boolean).join('\r\n\r\n');
+ const message=['Private contact for RBKC Chess Community only — '+el('email').value.trim(),'Statement for the council',el('consent').textContent,el('person').value.trim(),el('connection').value,el('note').value.trim(),new Date().toLocaleDateString('en-GB',{timeZone:'Europe/London'})].filter(Boolean).join('\r\n\r\n');
  el('output').textContent=message;
  el('send').href='mailto:admin@rbkc-chess.co.uk?subject=Earls%20Court%20chess%20support&body='+encodeURIComponent(message);
  form.hidden=true;el('review').hidden=false;el('heading').focus();
