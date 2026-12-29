@@ -20,11 +20,11 @@
 <label class="check"><input type="checkbox" required><span id="consent">I support the proposed three free outdoor chess tables in Earl’s Court. I agree that Leonel Mbaho may share my name, local connection, date and comments with the council for this application.</span></label>
 <button>Review statement →</button></form>
 <section hidden id="review"><h2 tabindex="-1" id="heading">Review your statement</h2><p id="output"></p>
-<p><b>One more step.</b> Open your email app and press Send. If it doesn’t open, copy your statement into an email to leonelmbaho@outlook.com.</p>
+<p><b>One more step.</b> Open your email app and press Send. If it doesn’t open, copy your statement into an email to admin@rbkc-chess.co.uk.</p>
 <a class="action" id="send">Open email app →</a>
 <button class="secondary" id="copy">Copy statement</button><button class="secondary" id="edit">Edit details</button></section>
-<noscript>Email leonelmbaho@outlook.com with your name, local connection and a statement supporting three outdoor chess tables in Earl’s Court. Include permission to share it with the council for this application.</noscript>
-<p><small>The website does not save your entries. Leonel will see your email address when you send. To withdraw before submission, email <a href="mailto:leonelmbaho@outlook.com">leonelmbaho@outlook.com</a>.</small></p></article></main>
+<noscript>Email admin@rbkc-chess.co.uk with your name, local connection and a statement supporting three outdoor chess tables in Earl’s Court. Include permission to share it with the council for this application.</noscript>
+<p><small>The website does not save your entries. Leonel will see your email address when you send. To withdraw before submission, email <a href="mailto:admin@rbkc-chess.co.uk">admin@rbkc-chess.co.uk</a>.</small></p></article></main>
 <script>
 const el=id=>document.getElementById(id),form=el('support');
 form.hidden=false;
@@ -32,7 +32,7 @@ form.onsubmit=e=>{
  e.preventDefault();
  const message=[el('consent').textContent,el('person').value.trim(),el('connection').value,el('note').value.trim(),new Date().toLocaleDateString('en-GB',{timeZone:'Europe/London'})].filter(Boolean).join('\r\n\r\n');
  el('output').textContent=message;
- el('send').href='mailto:leonelmbaho@outlook.com?subject=Earls%20Court%20chess%20support&body='+encodeURIComponent(message);
+ el('send').href='mailto:admin@rbkc-chess.co.uk?subject=Earls%20Court%20chess%20support&body='+encodeURIComponent(message);
  form.hidden=true;el('review').hidden=false;el('heading').focus();
 };
 el('edit').onclick=()=>{el('review').hidden=true;form.hidden=false;el('person').focus();el('copy').textContent='Copy statement'};
