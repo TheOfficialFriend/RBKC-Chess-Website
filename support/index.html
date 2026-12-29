@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support outdoor chess in Earl’s Court | RBKC Chess Community</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf6ec;color:#1c2f4a;font:17px/1.48 Arial,sans-serif}header{background:#1c2f4a;padding:16px 5%;border-bottom:4px solid #c9a84c}header a{display:flex;gap:12px;align-items:center;color:white;text-decoration:none;font:bold 21px Georgia}img{border-radius:50%}main{max-width:1080px;margin:auto;padding:5vw 5%;display:grid;grid-template-columns:1fr 1.1fr;gap:5%;align-items:start}h1,h2{font: bold clamp(42px,5vw,68px)/1.03 Georgia;margin:15px 0;letter-spacing:-.035em}h2{font-size:31px;margin-top:0}small,aside{font-size:15px}strong{font-size:13px;letter-spacing:.12em;text-transform:uppercase}article{background:white;padding:clamp(18px,3vw,35px);border:1px solid;border-top:6px solid #1c2f4a;box-shadow:5px 5px #c9a84c;min-width:0}label{display:block;margin:15px 0;font-weight:bold;font-size:16px}input,select,textarea,button,.action{font:inherit;font-weight:normal;padding:11px;border:1px solid #64748b;border-radius:4px;width:100%;background:white;color:inherit;margin-top:4px}textarea{display:block;resize:vertical}input[type=checkbox]{width:21px;height:21px;margin:2px 0}.check{display:grid;grid-template-columns:21px 1fr;gap:10px;font-weight:normal}button,.action{cursor:pointer;background:#1c2f4a;color:white;font-weight:bold;display:block;text-align:center;text-decoration:none}button:hover,.action:hover{background:#355378}a{color:inherit;overflow-wrap:anywhere}aside{border-top:1px solid #c9a84c;padding-top:15px}#output{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}button.secondary{background:white;color:#1c2f4a} :focus-visible{outline:3px solid #ad5300;outline-offset:3px}@media(max-width:760px){main{display:block;padding:26px 5% 45px}article{margin-top:24px}header a{font-size:18px}}
+</style>
+<header><a href="/"><img src="/images/crest.webp" width="42" height="42" alt="">RBKC Chess Community</a></header>
+<main><section><strong>Community proposal · London SW5</strong>
+<h1>Outdoor chess for Earl’s Court</h1>
+<p>Imagine pulling up a chair for a game with a neighbour. We’re asking for funding for <b>three permanent chess tables</b> with seating and wheelchair access.</p>
+<p>Bring your pieces and play for free. No booking or membership needed. The site and funding are still to be agreed.</p>
+<aside>Leonel Mbaho is gathering statements for a Kensington and Chelsea Council neighbourhood funding application. Please support the proposal only once, on paper or by email.</aside>
+</section>
+<article><form id="support" autocomplete="off" hidden>
+<h2>Add your support</h2>
+<small>Review your statement here, then send it from your email app.</small>
+<label>Full name<input id="person" required maxlength="90" pattern=".*\S.*" autocomplete="name"></label>
+<label>Your connection to Earl’s Court<select id="connection" required><option value="">Choose one</option><option>I live here</option><option>I work here</option><option>I study here</option><option>I visit</option><option>I represent a local group or business</option><option>Other local connection</option></select></label>
+<label>Why would you use the tables? (optional)<textarea id="note" rows="2" maxlength="240"></textarea></label>
+<label class="check"><input type="checkbox" required><span id="consent">I support the proposed three free outdoor chess tables in Earl’s Court. I agree that Leonel Mbaho may share my name, local connection, date and comments with the council for this application.</span></label>
+<button>Review statement →</button></form>
+<section hidden id="review"><h2 tabindex="-1" id="heading">Review your statement</h2><p id="output"></p>
+<p><b>One more step.</b> Open your email app and press Send. If it doesn’t open, copy your statement into an email to leonelmbaho@outlook.com.</p>
+<a class="action" id="send">Open email app →</a>
+<button class="secondary" id="copy">Copy statement</button><button class="secondary" id="edit">Edit details</button></section>
+<noscript>Email leonelmbaho@outlook.com with your name, local connection and a statement supporting three outdoor chess tables in Earl’s Court. Include permission to share it with the council for this application.</noscript>
+<p><small>The website does not save your entries. Leonel will see your email address when you send. To withdraw before submission, email <a href="mailto:leonelmbaho@outlook.com">leonelmbaho@outlook.com</a>.</small></p></article></main>
+<script>
+const el=id=>document.getElementById(id),form=el('support');
+form.hidden=false;
+form.onsubmit=e=>{
+ e.preventDefault();
+ const message=[el('consent').textContent,el('person').value.trim(),el('connection').value,el('note').value.trim(),new Date().toLocaleDateString('en-GB',{timeZone:'Europe/London'})].filter(Boolean).join('\r\n\r\n');
+ el('output').textContent=message;
+ el('send').href='mailto:leonelmbaho@outlook.com?subject=Earls%20Court%20chess%20support&body='+encodeURIComponent(message);
+ form.hidden=true;el('review').hidden=false;el('heading').focus();
+};
+el('edit').onclick=()=>{el('review').hidden=true;form.hidden=false;el('person').focus();el('copy').textContent='Copy statement'};
+el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('output').textContent);el('copy').textContent='Copied — paste into your email'}catch{el('copy').textContent='Select the statement above and copy it manually'}};
+</script></html>
